@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#153f35">
+<title>Крышечный маршрут Екатеринбурга</title>
+<style>
+:root{--forest:#153f35;--green:#28745c;--mint:#dff1e6;--lime:#d8f36a;--cream:#f7f5eb;--ink:#172b25;--muted:#68776f;--orange:#f2a65a;--white:#fff;--line:#dce5dc}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}.shell{max-width:1080px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 24px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.3px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font-size:23px}
+.pill{background:#e8eee5;color:var(--forest);padding:8px 13px;border-radius:99px;font-size:13px;font-weight:700}
+.hero{background:var(--forest);color:white;border-radius:30px;padding:clamp(25px,6vw,62px);position:relative;overflow:hidden;min-height:360px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff24;border-radius:50%;right:-85px;top:-105px;box-shadow:0 0 0 35px #ffffff0a,0 0 0 75px #ffffff08}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:1.7px}.hero h1{font-size:clamp(35px,6vw,64px);line-height:1.02;letter-spacing:-2px;margin:14px 0}.hero p{color:#d5e5dc;max-width:520px;font-size:17px}.hero-art{position:relative;z-index:1;display:grid;place-items:center;min-height:220px}.big-cap{width:190px;height:190px;border-radius:50%;background:var(--lime);border:13px dashed #a9c94e;display:grid;place-items:center;color:var(--forest);font-size:85px;transform:rotate(-12deg);box-shadow:0 22px 0 #0b2a23}
+.btn{border:0;border-radius:14px;padding:14px 20px;font-weight:850;transition:.18s}.btn-primary{background:var(--lime);color:var(--forest)}.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.03)}.btn-dark{background:var(--forest);color:white}.btn-light{background:#edf3ed;color:var(--forest)}.hero .btn{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}.stat{background:white;border:1px solid var(--line);border-radius:18px;padding:17px}.stat b{display:block;font-size:23px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 15px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.7px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:18px;align-items:start}.map-card,.game-card{background:white;border:1px solid var(--line);border-radius:22px;padding:20px}.map-card h3{margin:0 0 5px}.map-card>p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.stops{display:grid;gap:8px}.stop{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;display:flex;gap:11px;align-items:center;color:var(--ink)}.stop.active{background:var(--mint);border-color:#9ac8ae}.stop:disabled{opacity:.5;cursor:not-allowed}.num{width:32px;height:32px;border-radius:11px;background:#edf2ed;display:grid;place-items:center;font-weight:900;color:var(--green);flex:none}.stop.active .num{background:var(--green);color:white}.stop small{display:block;color:var(--muted);font-size:11px}
+.progress-line{height:9px;background:#e9eee8;border-radius:20px;overflow:hidden;margin:12px 0 6px}.progress-fill{height:100%;width:0;background:var(--green);transition:.3s}
+.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{font-size:11px;font-weight:850;color:var(--green);background:var(--mint);padding:7px 10px;border-radius:99px}.game-card h2{font-size:27px;line-height:1.15;letter-spacing:-.6px;margin:17px 0 8px}.game-card .desc{color:var(--muted);margin:0 0 18px}.scene{border-radius:17px;background:#f0f5ef;padding:18px;margin:16px 0;display:flex;align-items:center;gap:14px}.scene-icon{font-size:38px}.scene strong{display:block}.scene span{font-size:13px;color:var(--muted)}
+.question{font-weight:850;margin:18px 0 10px}.answers{display:grid;gap:9px}.answer{border:1.5px solid var(--line);background:white;text-align:left;border-radius:14px;padding:13px 15px;color:var(--ink)}.answer:hover{border-color:var(--green);background:#f8fbf7}.answer.correct{border-color:#2d8a5e;background:#e6f5eb}.answer.wrong{border-color:#d77c56;background:#fff0e9}.feedback{display:none;margin-top:12px;border-radius:13px;padding:12px 14px;font-size:14px}.feedback.show{display:block}.feedback.good{background:#e6f5eb;color:#17553c}.feedback.bad{background:#fff0e9;color:#8a4228}.game-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.tip{font-size:12px;color:var(--muted);margin-top:14px}
+.finish{display:none;text-align:center;padding:35px 20px}.finish .trophy{font-size:60px}.finish h2{font-size:34px;margin:8px 0}.finish p{max-width:560px;margin:0 auto 18px;color:var(--muted)}
+.real-action{background:var(--forest);color:white;border-radius:24px;padding:25px;margin:28px 0}.real-action h2{margin:0 0 8px}.real-action p{color:#d5e5dc;margin:0 0 15px}.checklist{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.check{background:#ffffff12;border:1px solid #ffffff2a;border-radius:13px;padding:12px;font-size:13px}.check input{accent-color:var(--lime);margin-right:7px}
+footer{padding:10px 0 35px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:auto}.hero-art{min-height:150px}.big-cap{width:140px;height:140px;font-size:62px}.layout{grid-template-columns:1fr}.map-card{order:2}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:19px}.section-head{align-items:start;flex-direction:column}.checklist{grid-template-columns:1fr}.shell{padding:14px}header{padding-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="brand-mark">♻</div><span>ЭКО.МАРШРУТ · ЕКАТЕРИНБУРГ</span></div><div class="pill">Интерактивный квест</div></header>
+<section class="hero">
+ <div><div class="eyebrow">Город начинается с маленьких действий</div><h1>Крышечный<br>маршрут</h1><p>Одна пластиковая крышка — маленькая вещь. Но если собрать их вместе, они могут стать частью большого дела. Пройди маршрут и узнай, как отходы получают вторую жизнь.</p><button class="btn btn-primary" onclick="startQuest()">Начать квест&nbsp; →</button></div>
+ <div class="hero-art"><div class="big-cap">♻</div></div>
+</section>
+<div class="stats">
+ <div class="stat"><b id="score">0 / 5</b><span>пройдено станций</span></div>
+ <div class="stat"><b id="points">0</b><span>эко-баллов</span></div>
+ <div class="stat"><b id="status">На старте</b><span>твой статус</span></div>
+</div>
+<div class="section-head"><div><div class="eyebrow" style="color:var(--green)">Твой маршрут</div><h2>Пять шагов к новой жизни крышки</h2></div><p>Отсортируй · подготовь · переработай · создай · действуй</p></div>
+<div class="layout" id="quest">
+ <aside class="map-card"><h3>Маршрут игрока</h3><p>Открывай станции по порядку. За правильные решения получай эко-баллы.</p><div class="progress-line"><div class="progress-fill" id="progress"></div></div><p id="progressText">0 из 5 станций завершено</p><div class="stops" id="stops"></div></aside>
+ <main class="game-card">
+  <div id="game">
+   <div class="game-top"><span class="tag">СТАНЦИЯ 01 · СБОР</span><span class="pill">+10 баллов</span></div>
+   <h2>Готов отправиться?</h2>
+   <p class="desc">Ты — участник городского экодвижения. Твоя задача — проследить путь пластиковой крышки и выяснить, как самому помочь Екатеринбургу.</p>
+   <div class="scene"><div class="scene-icon">🧢</div><div><strong>Твоя миссия</strong><span>Пройти 5 станций, принять решения и получить звание «Эко-следопыт».</span></div></div>
+   <button class="btn btn-dark" onclick="startQuest()">Поехали!</button>
+   <p class="tip">Время прохождения: примерно 5–7 минут. Можно играть с телефона.</p>
+  </div>
+  <div class="finish" id="finish"><div class="trophy">🏆</div><div class="eyebrow" style="color:var(--green)">Миссия выполнена</div><h2>Ты — Эко-следопыт!</h2><p>Ты прошёл путь крышки от раздельного сбора до идеи полезного городского предмета. Но самый важный этап начинается за пределами экрана.</p><p><b id="finalScore"></b></p><button class="btn btn-dark" onclick="restart()">Пройти ещё раз</button></div>
+ </main>
+</div>
+<section class="real-action">
+ <div class="eyebrow">Следующий уровень — в реальности</div><h2>Перенеси эко-миссию в свой город</h2><p>Онлайн-квест знакомит с идеей, а реальные действия помогают ей стать частью городской жизни. Перед сдачей крышек проверь правила конкретного пункта приёма.</p>
+ <div class="checklist">
+  <label class="check"><input type="checkbox">Найти действующий пункт приёма крышек</label>
+  <label class="check"><input type="checkbox">Уточнить, какие виды пластика принимают</label>
+  <label class="check"><input type="checkbox">Собрать и подготовить крышки по правилам пункта</label>
+ </div>
+</section>
+<footer>Учебный интерактивный проект «Крышечный маршрут Екатеринбурга». Игровой сценарий объясняет общий принцип переработки; реальные правила приёма и технологии зависят от организатора и переработчика.</footer>
+</div>
+<script>
+const stages=[
+{title:"Найди крышке правильный путь",label:"СБОР И СОРТИРОВКА",icon:"🗑️",scene:"У тебя в руках пластиковая крышка от бутылки. Что поможет ей попасть в переработку?",q:"Как лучше поступить с крышкой?",a:["Бросить в ближайшую урну вместе со всем мусором","Отделить от общего мусора и проверить правила раздельного сбора или пункта приёма","Оставить на улице — её кто-нибудь подберёт"],correct:1,why:"Верно! Раздельный сбор и соблюдение правил конкретного пункта — первый шаг. Не каждый контейнер принимает все виды пластика."},
+{title:"Подготовь сырьё",label:"ПОДГОТОВКА",icon:"🧼",scene:"Крышки собраны. Перед отправкой важно подготовить их так, как требует пункт приёма.",q:"Что нужно сделать перед сдачей?",a:["Проверить требования пункта: какие крышки принимают и нужно ли их промывать или сортировать","Смешать крышки с остатками еды и другими отходами","Обязательно измельчить их дома"],correct:0,why:"Именно так! Требования могут различаться. Следуй инструкции организатора сбора, не трать силы на ненужные действия."},
+{title:"Загляни на переработку",label:"ПЕРЕРАБОТКА",icon:"⚙️",scene:"На предприятии подходящий пластик проходит подготовку и становится вторичным сырьём.",q:"Какая последовательность лучше всего описывает общий путь пластика?",a:["Сортировка → подготовка и измельчение → переработка в материал","Сразу в готовую скамейку без обработки","Сжигание → новый пластик"],correct:0,why:"Правильно! После сортировки и подготовки пластик перерабатывают в материал — например, гранулы или другое вторичное сырьё. Конкретная технология зависит от предприятия."},
+{title:"Дай материалу вторую жизнь",label:"НОВОЕ ИЗДЕЛИЕ",icon:"🪑",scene:"Вторичное сырьё может использоваться для изготовления новых изделий. В городском проекте это могут быть элементы благоустройства.",q:"Что важно помнить о скамейке из переработанного пластика?",a:["Любые крышки автоматически превращаются в скамейку","Для изделия нужны подходящее сырьё, технология и организатор, который наладит весь процесс","Скамейка появляется сразу после сбора крышек"],correct:1,why:"Отлично! Между сбором крышек и готовой скамейкой есть сортировка, переработка, производство и организация проекта. Поэтому важно знать реальную цепочку."},
+{title:"Стань частью городского дела",label:"ЭКОВОЛОНТЁРСТВО",icon:"🤝",scene:"Ты понял, как устроен маршрут. Теперь можно помочь не только виртуально.",q:"Какое действие лучше всего переводит игру в реальную помощь?",a:["Поделиться непроверенной информацией о сборе","Найти проверенную экологическую инициативу, узнать условия участия и присоединиться","Решить, что один человек ничего не изменит"],correct:1,why:"Да! Экологическое волонтёрство — это конкретные действия: участие в сборах, помощь инициативам, информирование и забота о городской среде."}
+];
+let current=0,done=[],points=0,answered=false;
+const $=id=>document.getElementById(id);
+function renderStops(){ $('stops').innerHTML=stages.map((s,i)=>`<button class="stop ${i===current?'active':''}" ${i>done.length?'disabled':''} onclick="go(${i})"><span class="num">${done.includes(i)?'✓':String(i+1).padStart(2,'0')}</span><span><b>${s.title}</b><small>${s.label}</small></span></button>`).join('');}
+function update(){ $('score').textContent=`${done.length} / 5`; $('points').textContent=points; $('status').textContent=done.length===5?'Эко-герой':done.length>=3?'Следопыт':'На маршруте'; $('progress').style.width=(done.length*20)+'%'; $('progressText').textContent=`${done.length} из 5 станций завершено`; renderStops();}
+function startQuest(){ $('quest').scrollIntoView({behavior:'smooth',block:'start'});showStage(0);}
+function go(i){if(i<=done.length)showStage(i);}
+function showStage(i){current=i;answered=false;$('finish').style.display='none';$('game').style.display='block';let s=stages[i];$('game').innerHTML=`<div class="game-top"><span class="tag">СТАНЦИЯ ${String(i+1).padStart(2,'0')} · ${s.label}</span><span class="pill">+10 баллов</span></div><h2>${s.title}</h2><p class="desc">Шаг ${i+1} из 5. Прочитай ситуацию и выбери лучший вариант.</p><div class="scene"><div class="scene-icon">${s.icon}</div><div><strong>Ситуация</strong><span>${s.scene}</span></div></div><div class="question">${s.q}</div><div class="answers">${s.a.map((a,j)=>`<button class="answer" onclick="answer(${j})" id="a${j}">${String.fromCharCode(А+j)}. ${a}</button>`).join('')}</div><div class="feedback" id="feedback"></div><div class="game-actions"><button class="btn btn-light" onclick="restart()">Начать заново</button><button class="btn btn-dark" id="next" disabled onclick="nextStage()">Дальше →</button></div><p class="tip">Подсказка: думай не только о самой крышке, но и о том, что происходит с ней дальше.</p>`;update();}
+function answer(j){if(answered)return;answered=true;let s=stages[current],ok=j===s.correct;document.querySelectorAll('.answer').forEach((b,k)=>{b.disabled=true;if(k===s.correct)b.classList.add('correct');else if(k===j)b.classList.add('wrong')});let f=$('feedback');f.className='feedback show '+(ok?'good':'bad');f.textContent=(ok?'✓ Верно! ':'Не совсем. ') + s.why;if(ok){points+=10;if(!done.includes(current))done.push(current)}else{if(!done.includes(current))done.push(current)}$('next').disabled=false;$('next').textContent=current===4?'Завершить квест':'Следующая станция →';update();}
+function nextStage(){if(current<4)showStage(current+1);else{$('game').style.display='none';$('finish').style.display='block';$('finalScore').textContent=`Твой результат: ${points} из 50 эко-баллов.`;update();$('quest').scrollIntoView({behavior:'smooth'});}}
+function restart(){current=0;done=[];points=0;update();showStage(0);}
+update();
+</script>
+</body></html>
